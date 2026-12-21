@@ -26,3 +26,55 @@ img { display: block; max-width: 100%; }
 
 section[id], div[id] { scroll-margin-top: var(--hdr); }
 img { background: #d9deec; color: transparent; }
+
+/* ================= v5: hero slides, view all, carousel arrows, videos ================= */
+.hero { transition: background .5s; }
+.hero-img { display: none; }
+.hero-art { position: absolute; right: 0; top: 0; width: 50%; height: 100%; display: grid; place-items: center; color: #fff; overflow: hidden; animation: fadeIn .6s; }
+.hero-art::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.25) 1.5px, transparent 1.5px); background-size: 26px 26px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%); mask-image: linear-gradient(90deg, transparent, #000 45%); }
+.ring { position: absolute; border: 1.5px solid rgba(255,255,255,.3); border-radius: 50%; }
+.ring.r1 { width: min(34vw, 520px); height: min(34vw, 520px); }
+.ring.r2 { width: min(24vw, 370px); height: min(24vw, 370px); border-style: dashed; }
+.art-main { position: relative; width: clamp(130px, 15vw, 230px); height: clamp(130px, 15vw, 230px); border-radius: 50%; background: rgba(255,255,255,.16); border: 1.5px solid rgba(255,255,255,.55); display: grid; place-items: center; box-shadow: 0 20px 60px rgba(0,0,0,.25); backdrop-filter: blur(6px); }
+.art-main svg { width: 55%; height: 55%; }
+.art-chip { position: absolute; display: flex; align-items: center; gap: 8px; background: #fff; color: #1c2c75; font-weight: 700; font-size: clamp(13px, 1.2vw, 18px); padding: .7vw 1.2vw; border-radius: 40px; box-shadow: 0 10px 26px rgba(0,0,0,.22); animation: floaty 4s ease-in-out infinite; }
+.art-chip.c1 { top: 18%; left: 12%; }
+.art-chip.c2 { top: 30%; right: 7%; animation-delay: 1s; }
+.art-chip.c3 { bottom: 24%; left: 20%; animation-delay: 2s; }
+@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.hero-card { animation: fadeIn .5s; }
+
+/* Explore cards (icon art) + View all grid */
+.tech-card.art::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.13) 1.5px, transparent 1.5px); background-size: 22px 22px; }
+.tech-icon { position: absolute; top: 14%; left: 0; right: 0; display: flex; justify-content: center; color: rgba(255,255,255,.92); }
+.tech-icon svg { width: 34%; height: auto; }
+.tech-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6vw; padding: 0 var(--pad); margin-top: 2vw; }
+.tech-grid .tech-card { flex: none; width: auto; }
+button.view-all { background: none; width: 100%; color: #222; }
+button.view-all:hover { color: var(--blue); }
+
+/* Carousel arrows */
+.car-wrap { position: relative; }
+.car-btn { position: absolute; top: 40%; z-index: 6; width: 46px; height: 46px; border-radius: 50%; background: #fff; color: #1c2c75; font-size: 30px; line-height: 1; box-shadow: 0 4px 14px rgba(0,0,0,.28); display: grid; place-items: center; padding-bottom: 4px; }
+.car-btn:hover { background: var(--orange); color: #fff; }
+.car-btn.prev { left: -1.4vw; }
+.car-btn.next { right: -1.4vw; }
+
+/* Videos */
+.video-thumb.art { position: relative; display: grid; place-items: center; color: rgba(255,255,255,.9); }
+.v-icon { display: flex; }
+.v-icon svg { width: 26%; height: auto; }
+.play-btn { position: absolute; left: 1.2vw; bottom: 1.2vw; width: 3.2vw; min-width: 40px; aspect-ratio: 1; border: 2px solid #fff; border-radius: 50%; background: rgba(0,0,0,.3); display: grid; place-items: center; color: #fff; padding-left: 3px; }
+.play-btn svg { fill: #fff; }
+.video:hover .play-btn { background: var(--orange); border-color: var(--orange); }
+.video-modal video, .video-modal iframe { width: 100%; aspect-ratio: 16 / 9; background: #000; border: 0; }
+
+@media (max-width: 1000px) {
+  .tech-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .car-btn { display: none; }
+  .hero-art { width: 100%; }
+}
+@media (max-width: 600px) {
+  .tech-grid { grid-template-columns: 1fr; }
+  .hero-art { position: static; width: 100%; height: 240px; }
+}

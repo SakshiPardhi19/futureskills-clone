@@ -26,7 +26,7 @@ function App() {
     <>
       <Header onAuth={openAuth} />
       <main>
-        <Hero />
+        <Hero onAuth={openAuth} />
         <About />
         <Stats />
         <div className="grey">
